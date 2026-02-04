@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NipahWorld | Global Nipah Virus Monitoring & Intelligence</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Official global monitoring platform for Nipah Virus (NiV). Real-time statistics, country-base reports, and international health trends.">
+    <meta name="keywords"
+        content="Nipah Virus, NiV, global monitoring, epidemiology, virus tracking, public health, infectious diseases, real-time health data">
+    <meta name="author" content="NipahWorld Global Surveillance Network">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nipahworld.com/">
+    <meta property="og:title" content="NipahWorld | Global Nipah Virus Monitoring & Intelligence">
+    <meta property="og:description"
+        content="Official global monitoring platform for Nipah Virus (NiV). Real-time statistics, country-base reports, and international health trends.">
+    <meta property="og:image" content="https://nipahworld.com/assets/og-image.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://nipahworld.com/">
+    <meta property="twitter:title" content="NipahWorld | Global Nipah Virus Monitoring & Intelligence">
+    <meta property="twitter:description"
+        content="Official global monitoring platform for Nipah Virus (NiV). Real-time statistics, country-base reports, and international health trends.">
+    <meta property="twitter:image" content="https://nipahworld.com/assets/og-image.png">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://nipahworld.com/">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧬</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "NipahWorld",
+      "url": "https://nipahworld.com/",
+      "description": "Official global monitoring platform for Nipah Virus (NiV). Real-time statistics, country-base reports, and international health trends.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "NipahWorld Global Surveillance Network",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://nipahworld.com/assets/logo.png"
+        }
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://nipahworld.com/?s={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+</head>
+
+<body class="dark-theme">
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i data-lucide="activity" class="logo-icon"></i>
+                <span>NipahWorld</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#dashboard" class="active">Dashboard</a></li>
+                <li><a href="#map-section">Global Map</a></li>
+                <li><a href="#reports">Country Reports</a></li>
+                <li><a href="#news">Intelligence</a></li>
+            </ul>
+            <div class="nav-actions">
+                <span class="status-indicator">
+                    <span class="pulse"></span>
+                    Live Monitoring
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero & Statistics Overview -->
+        <section id="dashboard" class="hero-section">
+            <div class="container">
+                <div class="grid-layout">
+                    <div class="hero-content">
+                        <h1 class="glitch-text" data-text="Global Intelligence">Nipah Virus Monitoring Center</h1>
+                        <p class="hero-subtitle">Real-time epidemiological data and surveillance of Nipah Virus (NiV)
+                            outbreaks worldwide. Providing critical intelligence for international health security.</p>
+
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-header">
+                                    <span class="stat-label">Reported Cases</span>
+                                    <i data-lucide="users" class="stat-icon"></i>
+                                </div>
+                                <div class="stat-value" id="total-cases">1,982</div>
+                                <div class="stat-trend trend-up">
+                                    <i data-lucide="trending-up"></i>
+                                    <span>+12.8% from last month</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-header">
+                                    <span class="stat-label">Active Outbreaks</span>
+                                    <i data-lucide="alert-circle" class="stat-icon icon-danger"></i>
+                                </div>
+                                <div class="stat-value" id="active-outbreaks">4</div>
+                                <div class="stat-trend">
+                                    <span>Monitoring Level: Critical</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-header">
+                                    <span class="stat-label">Fatality Rate</span>
+                                    <i data-lucide="skull" class="stat-icon"></i>
+                                </div>
+                                <div class="stat-value" id="fatality-rate">72%</div>
+                                <div class="stat-trend trend-neutral">
+                                    <span>Historical Average: 75%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="map-visual-container" id="map-section">
+                        <div class="card map-card">
+                            <div class="card-header">
+                                <h3>Global Risk Distribution</h3>
+                                <div class="card-actions">
+                                    <span class="badge">Live View</span>
+                                </div>
+                            </div>
+                            <div class="map-placeholder" id="world-map">
+                                <div class="map-overlay">
+                                    <div class="hotspot" style="top: 65%; left: 74.5%;"
+                                        data-tooltip="Kerala, India (Active)"></div>
+                                    <div class="hotspot" style="top: 60%; left: 78%;"
+                                        data-tooltip="Bangladesh (Sporadic)"></div>
+                                    <div class="hotspot warning" style="top: 68%; left: 81%;"
+                                        data-tooltip="Southeast Asia (Surveillance)"></div>
+                                    <div class="hotspot info" style="top: 35%; left: 20%;"
+                                        data-tooltip="North America (Monitoring)"></div>
+                                </div>
+                                <svg id="svg-world-map" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet"
+                                    style="opacity: 0.15;">
+                                    <!-- A more stylized minimal map concept -->
+                                    <g fill="white">
+                                        <path
+                                            d="M100 150 Q150 100 250 120 T400 150 T550 100 T700 120 T850 150 V300 Q800 350 700 330 T550 350 T400 330 T250 350 T100 330 Z"
+                                            opacity="0.1" />
+                                        <circle cx="750" cy="330" r="100" opacity="0.05" /> <!-- Regional focus area -->
+                                    </g>
+                                    <text x="50" y="480" fill="white" font-size="10" opacity="0.3">STRATEGIC
+                                        SURVEILLANCE GRID ALPHA-9</text>
+                                </svg>
+                            </div>
+
+                            <div class="map-legend">
+                                <div class="legend-item"><span class="dot danger"></span> Active Outbreak</div>
+                                <div class="legend-item"><span class="dot warning"></span> Suspected Cases</div>
+                                <div class="legend-item"><span class="dot info"></span> Strategic Surveillance</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trends and Reports -->
+        <section id="reports" class="data-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Trend Analysis & Reporting</h2>
+                    <p>Advanced data visualization of transmission patterns and seasonal trends.</p>
+                </div>
+
+                <div class="grid-layout cols-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Case Progression (2025-2026)</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Regional Risk Score</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="riskRadarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card table-card">
+                    <div class="card-header">
+                        <h3>Critical Country Reports</h3>
+                        <div class="search-bar">
+                            <i data-lucide="search"></i>
+                            <input type="text" placeholder="Search countries...">
+                        </div>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Country</th>
+                                <th>Status</th>
+                                <th>Cases (YTD)</th>
+                                <th>Last Updated</th>
+                                <th>Risk Level</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="country-data">
+                            <!-- Rows will be injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- News and Intelligence feed -->
+        <section id="news" class="intelligence-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Latest Intelligence</h2>
+                    <p>Verified news and research updates from international health agencies.</p>
+                </div>
+
+                <div class="news-grid" id="news-feed">
+                    <!-- News cards will be injected -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Article Reader Modal -->
+        <div id="article-modal" class="modal">
+            <div class="modal-content">
+                <button class="modal-close" id="close-modal">
+                    <i data-lucide="x"></i>
+                </button>
+                <div id="modal-body">
+                    <!-- Article content will be injected here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <div class="logo">
+                        <i data-lucide="activity"></i>
+                        <span>NipahWorld</span>
+                    </div>
+                    <p>Global Nipah Virus Monitoring & Intelligence Platform. Providing public health data for a safer
+                        world.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://www.nipahhealth.com" target="_blank">NipahHealth Portal</a></li>
+                        <li><a href="#">WHO Guidelines</a></li>
+                        <li><a href="#">CDC Data Sets</a></li>
+                        <li><a href="#">Research Papers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Emergency</h4>
+                    <ul>
+                        <li><a href="#">Hotline</a></li>
+                        <li><a href="#">Reporting Portal</a></li>
+                        <li><a href="#">Travel Advisory</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 NipahWorld Global Surveillance Network. For educational and monitoring purposes.</p>
+                <div class="social-links">
+                    <a href="https://twitter.com/nipahworld" target="_blank" aria-label="Follow us on Twitter"><i
+                            data-lucide="twitter"></i></a>
+                    <a href="https://github.com/nipahworld" target="_blank" aria-label="View our GitHub"><i
+                            data-lucide="github"></i></a>
+                    <a href="https://nipahworld.com" aria-label="Our Website"><i data-lucide="globe"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
